@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StageWave — Especificación de Requisitos</title>
+  <style>
+    :root {
+      --primary:      #7c3aed;
+      --accent:       #f59e0b;
+      --bg:           #0d0d1a;
+      --bg-card:      #14142a;
+      --bg-section:   #1a1a30;
+      --border:       #2a2a45;
+      --text:         #f0f0f8;
+      --text-muted:   #8888aa;
+      --success:      #22c55e;
+      --info:         #38bdf8;
+      --warn:         #fb923c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ---- Header ---- */
+    header {
+      background: linear-gradient(135deg, #1a0035, var(--bg));
+      border-bottom: 2px solid var(--primary);
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2rem; color: var(--accent); margin-bottom: 0.3rem; }
+    header p  { color: var(--text-muted); font-size: 1rem; }
+    .badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-top: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ---- Layout ---- */
+    .container {
+      max-width: 900px;
+      margin: 2rem auto 4rem;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    /* ---- Cards ---- */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: var(--bg-section);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-body {
+      padding: 1.25rem 1.5rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    /* ---- Tables ---- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th {
+      background: var(--bg-section);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.6rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(124,58,237,0.05); }
+
+    code {
+      background: var(--bg-section);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.1em 0.45em;
+      font-family: 'Courier New', monospace;
+      font-size: 0.88em;
+      color: var(--info);
+    }
+
+    /* ---- Rule list ---- */
+    .rule-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .rule-list li {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-size: 0.92rem;
+    }
+    .rule-list li::before {
+      content: "▸";
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 0.05em;
+    }
+
+    /* ---- Price highlight ---- */
+    .price { color: var(--accent); font-weight: 700; }
+
+    /* ---- Discount tag ---- */
+    .disc { color: var(--success); font-weight: 600; }
+
+    /* ---- Mockup ---- */
+    .mockup {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .mwf-app-header {
+      background: #0a0a18;
+      border-bottom: 2px solid var(--primary);
+      padding: 0.6rem 1rem;
+      text-align: center;
+    }
+    .mwf-app-title { color: var(--accent); font-size: 1rem; font-weight: 800; }
+    .mwf-app-sub   { color: var(--text-muted); font-size: 0.72rem; }
+    .mwf-form-section { border-bottom: 1px solid var(--border); padding: 0.65rem 1rem; }
+    .mwf-label {
+      display: flex; align-items: center; gap: 0.4rem;
+      color: var(--text-muted); font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      font-weight: 600; margin-bottom: 0.45rem;
+    }
+    .mwf-n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px; background: var(--primary); color: #fff;
+      border-radius: 50%; font-size: 0.65rem; font-weight: 700; flex-shrink: 0;
+    }
+    .mwf-opt-label { font-weight: 400; text-transform: none; letter-spacing: 0; }
+    .mwf-field {
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.35rem 0.65rem;
+      color: var(--text-muted); font-size: 0.8rem; display: block; width: 100%;
+    }
+    .mwf-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .mwf-chip {
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.3rem 0.6rem;
+      color: var(--text-muted); font-size: 0.78rem;
+    }
+    .mwf-2col { display: grid; grid-template-columns: 1fr 1.5fr; gap: 0.7rem; }
+    .mwf-sublabel { color: var(--text-muted); font-size: 0.75rem; margin-bottom: 0.25rem; }
+    .mwf-promo { display: flex; gap: 0.4rem; }
+    .mwf-promo .mwf-field { flex: 1; }
+    .mwf-apply {
+      background: var(--primary); color: #fff; border-radius: 6px;
+      padding: 0.35rem 0.8rem; font-size: 0.78rem; white-space: nowrap;
+    }
+    .mwf-err-hint { color: #ef4444; font-size: 0.72rem; font-style: italic; margin-top: 0.3rem; }
+    .mwf-ok-hint  { color: var(--success); font-size: 0.72rem; font-style: italic; }
+    .mwf-actions {
+      display: flex; justify-content: flex-end; gap: 0.5rem;
+      padding: 0.65rem 1rem; background: rgba(0,0,0,0.18);
+    }
+    .mwf-btn {
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 0.35rem 0.7rem; font-size: 0.78rem; color: var(--text-muted);
+    }
+    .mwf-btn.prim {
+      background: var(--primary); border-color: var(--primary);
+      color: #fff; font-weight: 600;
+    }
+    .mwf-result-zone { padding: 0.65rem 1rem; border-top: 2px dashed var(--border); }
+    .mwf-result-note { color: var(--text-muted); font-size: 0.72rem; text-align: center; margin-bottom: 0.5rem; }
+    .mwf-result-pair { display: flex; gap: 0.5rem; }
+    .mwf-res-ok {
+      flex: 1; border: 1px solid rgba(34,197,94,.4); border-radius: 6px;
+      padding: 0.5rem; color: var(--success); font-size: 0.78rem; font-weight: 600;
+    }
+    .mwf-res-or {
+      display: flex; align-items: center; color: var(--text-muted);
+      font-size: 0.78rem; flex-shrink: 0;
+    }
+    .mwf-res-err {
+      flex: 1; border: 1px solid rgba(239,68,68,.4); border-radius: 6px;
+      padding: 0.5rem; color: #ef4444; font-size: 0.78rem; font-weight: 600;
+    }
+    .mwf-sub { display: block; font-weight: 400; font-size: 0.7rem; margin-top: 0.2rem; opacity: 0.85; }
+
+    /* ---- Mensajes sub-headers ---- */
+    .msg-sub {
+      color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 0.07em; font-weight: 600; margin-top: 1.25rem;
+      margin-bottom: 0.5rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border);
+    }
+
+    /* ---- General description ---- */
+    .desc-box {
+      background: var(--bg-section);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+    }
+    .desc-box p { font-size: 0.93rem; color: var(--text-muted); }
+    .desc-box p + p { margin-top: 0.6rem; }
+
+    /* ---- Footer ---- */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 580px) {
+      header h1  { font-size: 1.5rem; }
+      .card-body { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>StageWave</h1>
+  <p>Especificación de Requisitos del Sistema</p>
+  <span class="badge">Documento base para diseño de casos de prueba</span>
+</header>
+
+<div class="container">
+
+  <!-- Descripción general -->
+  <div class="desc-box">
+    <p>
+      <strong>StageWave</strong> es una aplicación web que permite comprar boletos para conciertos.
+      El usuario selecciona el evento, la zona, la cantidad de boletos, el tipo de comprador,
+      su edad, el método de pago y, opcionalmente, un código de descuento.
+    </p>
+    <p>
+      El sistema debe <strong>calcular el total</strong>, <strong>validar las reglas de compra</strong>
+      y <strong>confirmar la orden</strong> si todos los datos son válidos.
+      Ante cualquier error, se debe mostrar un mensaje descriptivo y no procesar la compra.
+    </p>
+  </div>
+
+  <!-- Mockup -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Interfaz de la Aplicación (Mockup)</span>
+    </div>
+    <div class="card-body">
+      <p style="font-size:0.88rem;color:var(--text-muted);">
+        El formulario tiene 6 secciones. Cada campo muestra su mensaje de error directamente debajo cuando la validación falla.
+        El resultado aparece al final de la página al enviar el formulario.
+      </p>
+      <div class="mockup">
+        <div class="mwf-app-header">
+          <div class="mwf-app-title">StageWave</div>
+          <div class="mwf-app-sub">Tu plataforma de boletos para conciertos</div>
+        </div>
+
+        <div class="mwf-form-section">
+          <div class="mwf-label"><span class="mwf-n">1</span> Evento</div>
+          <div class="mwf-field">&#9660;&nbsp; -- Selecciona un evento --</div>
+          <div class="mwf-err-hint">&#9650; mensaje de error del campo</div>
+        </div>
+
+        <div class="mwf-form-section">
+          <div class="mwf-label"><span class="mwf-n">2</span> Zona</div>
+          <div class="mwf-chips">
+            <span class="mwf-chip">General &middot; $800</span>
+            <span class="mwf-chip">Preferente &middot; $1,500</span>
+            <span class="mwf-chip">VIP &middot; $2,500</span>
+          </div>
+          <div class="mwf-err-hint">&#9650; mensaje de error del campo</div>
+        </div>
+
+        <div class="mwf-form-section">
+          <div class="mwf-label"><span class="mwf-n">3</span> Cantidad de Boletos</div>
+          <div class="mwf-field" style="max-width:140px;">[ número ]</div>
+          <div class="mwf-err-hint">&#9650; mensaje de error del campo</div>
+        </div>
+
+        <div class="mwf-form-section">
+          <div class="mwf-label"><span class="mwf-n">4</span> Datos del Comprador</div>
+          <div class="mwf-2col">
+            <div>
+              <div class="mwf-sublabel">Edad</div>
+              <div class="mwf-field">[ número ]</div>
+              <div class="mwf-err-hint">&#9650; error</div>
+            </div>
+            <div>
+              <div class="mwf-sublabel">Tipo de comprador</div>
+              <div class="mwf-field">&#9660;&nbsp; -- Selecciona tipo --</div>
+              <div class="mwf-err-hint">&#9650; error</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mwf-form-section">
+          <div class="mwf-label"><span class="mwf-n">5</span> Método de Pago</div>
+          <div class="mwf-chips">
+            <span class="mwf-chip">Tarjeta Crédito</span>
+            <span class="mwf-chip">Tarjeta Débito</span>
+            <span class="mwf-chip">PayPal</span>
+            <span class="mwf-chip">Transferencia</span>
+          </div>
+          <div class="mwf-err-hint">&#9650; mensaje de error del campo</div>
+        </div>
+
+        <div class="mwf-form-section">
+          <div class="mwf-label"><span class="mwf-n">6</span> Código Promocional <span class="mwf-opt-label">(opcional)</span></div>
+          <div class="mwf-promo">
+            <div class="mwf-field">[ texto ]</div>
+            <div class="mwf-apply">Aplicar</div>
+          </div>
+          <div class="mwf-err-hint">&#9650; error &nbsp;&nbsp; <span class="mwf-ok-hint">&#10003; código válido</span></div>
+        </div>
+
+        <div class="mwf-actions">
+          <div class="mwf-btn">Limpiar</div>
+          <div class="mwf-btn prim">Calcular y Confirmar</div>
+        </div>
+
+        <div class="mwf-result-zone">
+          <div class="mwf-result-note">&#8595; Resultado (aparece al presionar "Calcular y Confirmar")</div>
+          <div class="mwf-result-pair">
+            <div class="mwf-res-ok">
+              &#10003; Orden Confirmada
+              <span class="mwf-sub">Resumen de la compra + número de confirmación SW-XXXXXXXX</span>
+            </div>
+            <div class="mwf-res-or">&nbsp;ó&nbsp;</div>
+            <div class="mwf-res-err">
+              &#10007; No se pudo completar la orden
+              <span class="mwf-sub">Lista de mensajes de error encontrados</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. Evento -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-number">1</span>
+      <span class="card-title">Evento</span>
+    </div>
+    <div class="card-body">
+      <table>
+        <thead>
+          <tr><th>Evento</th><th>Fecha</th><th>Edad mínima</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>RockFest</td><td>15 Jul 2027</td><td>18 años</td></tr>
+          <tr><td>Jazz Night</td><td>20 Ago 2027</td><td>18 años</td></tr>
+          <tr><td>Pop Live</td><td>10 Sep 2027</td><td>16 años</td></tr>
+          <tr><td>Indie Session</td><td>05 Oct 2027</td><td>18 años</td></tr>
+        </tbody>
+      </table>
+      <ul class="rule-list">
+        <li>El campo evento es obligatorio; sin selección la orden no puede procesarse.</li>
+        <li>La edad del comprador debe cumplir la edad mínima del evento seleccionado.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. Zona -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-number">2</span>
+      <span class="card-title">Zona</span>
+    </div>
+    <div class="card-body">
+      <table>
+        <thead>
+          <tr><th>Zona</th><th>Precio por boleto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>General</td><td><span class="price">$800</span></td></tr>
+          <tr><td>Preferente</td><td><span class="price">$1,500</span></td></tr>
+          <tr><td>VIP</td><td><span class="price">$2,500</span></td></tr>
+        </tbody>
+      </table>
+      <ul class="rule-list">
+        <li>El campo zona es obligatorio.</li>
+        <li>Zona <strong>VIP</strong> requiere edad mínima de <strong>21 años</strong>.</li>
+        <li>Compradores <strong>menores de 18 años</strong> solo pueden adquirir boletos en zona <strong>General</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. Cantidad -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-number">3</span>
+      <span class="card-title">Cantidad de Boletos</span>
+    </div>
+    <div class="card-body">
+      <ul class="rule-list">
+        <li>Mínimo: <code>1</code> boleto por compra.</li>
+        <li>Máximo: <code>6</code> boletos por compra.</li>
+        <li>El campo es obligatorio y debe ser un número entero.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. Edad -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-number">4</span>
+      <span class="card-title">Edad del Comprador</span>
+    </div>
+    <div class="card-body">
+      <ul class="rule-list">
+        <li>Edad mínima general: <strong>18 años</strong> (salvo eventos que permiten 16+).</li>
+        <li>Menores de 18 años solo pueden comprar zona <strong>General</strong>.</li>
+        <li>Zona VIP requiere edad mínima de <strong>21 años</strong>.</li>
+        <li>El campo es obligatorio.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. Tipo de comprador -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-number">5</span>
+      <span class="card-title">Tipo de Comprador</span>
+    </div>
+    <div class="card-body">
+      <table>
+        <thead>
+          <tr><th>Tipo</th><th>Descuento</th><th>Se aplica sobre</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>General</td><td>Sin descuento</td><td>—</td></tr>
+          <tr><td>Estudiante</td><td><span class="disc">10%</span></td><td>Subtotal base</td></tr>
+          <tr><td>Adulto mayor</td><td><span class="disc">15%</span></td><td>Subtotal base</td></tr>
+          <tr><td>Fan Club</td><td><span class="disc">20%</span></td><td>Subtotal base</td></tr>
+        </tbody>
+      </table>
+      <ul class="rule-list">
+        <li>El campo es obligatorio.</li>
+        <li>Solo puede aplicarse <strong>un descuento por tipo de comprador</strong> por compra.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. Código promocional -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-number">6</span>
+      <span class="card-title">Código Promocional <span style="font-weight:400;color:var(--text-muted);font-size:0.85rem;">(opcional)</span></span>
+    </div>
+    <div class="card-body">
+      <table>
+        <thead>
+          <tr><th>Código</th><th>Descuento adicional</th><th>Zonas válidas</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>STAGE10</code></td>
+            <td><span class="disc">10%</span></td>
+            <td>General, Preferente</td>
+            <td>Activo</td>
+          </tr>
+          <tr>
+            <td><code>VIPONLY</code></td>
+            <td><span class="disc">15%</span></td>
+            <td>VIP</td>
+            <td>Activo</td>
+          </tr>
+          <tr>
+            <td><code>EXPIRED20</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="color:#ef4444;">Expirado</td>
+          </tr>
+          <tr>
+            <td><em>Cualquier otro</em></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="color:#ef4444;">Inválido</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="rule-list">
+        <li>El descuento del código se aplica <strong>sobre el monto ya descontado</strong> por tipo de comprador (descuentos en cascada).</li>
+        <li>Códigos expirados deben ser rechazados con mensaje de error.</li>
+        <li>Códigos no reconocidos deben mostrar error de validación.</li>
+        <li>Un código solo es válido si la zona seleccionada coincide con las zonas permitidas del código.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. Método de pago -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-number">7</span>
+      <span class="card-title">Método de Pago</span>
+    </div>
+    <div class="card-body">
+      <table>
+        <thead>
+          <tr><th>Método</th><th>Restricciones</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tarjeta de crédito</td><td>Permite todas las zonas y cantidades</td></tr>
+          <tr><td>Tarjeta de débito</td><td>Sin restricciones adicionales</td></tr>
+          <tr><td>PayPal</td><td>Máximo <strong>4 boletos</strong> por compra</td></tr>
+          <tr><td>Transferencia</td><td>No permitido para zona <strong>VIP</strong></td></tr>
+        </tbody>
+      </table>
+      <ul class="rule-list">
+        <li>El campo es obligatorio.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 8. Cálculo del total -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-number">8</span>
+      <span class="card-title">Cálculo del Total</span>
+    </div>
+    <div class="card-body">
+      <ul class="rule-list">
+        <li><strong>Subtotal</strong> = Precio de zona × Cantidad de boletos.</li>
+        <li><strong>Después de descuento por tipo</strong> = Subtotal × (1 − % tipo comprador).</li>
+        <li><strong>Total final</strong> = Monto anterior × (1 − % código promo), si aplica código.</li>
+        <li>Si no hay descuentos, el total es igual al subtotal.</li>
+      </ul>
+      <div class="desc-box">
+        <p><strong>Ejemplo:</strong> 2 boletos · Zona Preferente ($1,500) · Estudiante (10%) · STAGE10 (10%)<br>
+        Subtotal = $3,000 &nbsp;→&nbsp; &minus;10% = $2,700 &nbsp;→&nbsp; &minus;10% = <strong style="color:var(--accent)">$2,430</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Confirmación -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-number">9</span>
+      <span class="card-title">Confirmación de Orden</span>
+    </div>
+    <div class="card-body">
+      <ul class="rule-list">
+        <li>Si todos los datos son válidos, el sistema muestra el resumen completo de la orden y un número de confirmación único.</li>
+        <li>El resumen debe mostrar: evento, fecha, zona, cantidad, tipo de comprador, método de pago, subtotal, descuentos aplicados y total final.</li>
+        <li>Si existe algún error, el sistema debe mostrar mensajes claros para cada campo incorrecto y <strong>no</strong> procesar la compra.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 10. Mensajes del sistema -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-number">10</span>
+      <span class="card-title">Mensajes del Sistema</span>
+    </div>
+    <div class="card-body">
+      <p style="font-size:0.88rem;color:var(--text-muted);">
+        Referencia de todos los mensajes que el sistema debe mostrar.
+        Los valores entre <code>{llaves}</code> se reemplazan por el dato real en tiempo de ejecución.
+      </p>
+
+      <div class="msg-sub">Al enviar el formulario — validación de campos</div>
+      <table>
+        <thead>
+          <tr><th>Campo</th><th>Condición</th><th>Mensaje exacto del sistema</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Evento</strong></td>
+            <td>No seleccionado</td>
+            <td><code>Debes seleccionar un evento.</code></td>
+          </tr>
+          <tr>
+            <td><strong>Zona</strong></td>
+            <td>No seleccionada</td>
+            <td><code>Debes seleccionar una zona.</code></td>
+          </tr>
+          <tr>
+            <td rowspan="3"><strong>Cantidad</strong></td>
+            <td>Campo vacío</td>
+            <td><code>Ingresa la cantidad de boletos.</code></td>
+          </tr>
+          <tr>
+            <td>Valor menor a 1</td>
+            <td><code>Cantidad inválida: {n}. El mínimo es 1 boleto.</code></td>
+          </tr>
+          <tr>
+            <td>Valor mayor a 6</td>
+            <td><code>Cantidad inválida: {n}. El máximo es 6 boletos por compra.</code></td>
+          </tr>
+          <tr>
+            <td rowspan="4"><strong>Edad</strong></td>
+            <td>Campo vacío</td>
+            <td><code>Ingresa tu edad.</code></td>
+          </tr>
+          <tr>
+            <td>Menor a la edad mínima del evento</td>
+            <td><code>{evento} requiere edad mínima de {n} años (tu edad: {m}).</code></td>
+          </tr>
+          <tr>
+            <td>Menor de 18 años y zona distinta de General</td>
+            <td><code>Los menores de 18 años solo pueden comprar boletos en zona General (tu zona: {zona}).</code></td>
+          </tr>
+          <tr>
+            <td>Zona VIP y edad menor de 21 años</td>
+            <td><code>La zona VIP requiere edad mínima de 21 años (tu edad: {n}).</code></td>
+          </tr>
+          <tr>
+            <td><strong>Tipo de comprador</strong></td>
+            <td>No seleccionado</td>
+            <td><code>Selecciona el tipo de comprador.</code></td>
+          </tr>
+          <tr>
+            <td rowspan="3"><strong>Método de pago</strong></td>
+            <td>No seleccionado</td>
+            <td><code>Selecciona un método de pago.</code></td>
+          </tr>
+          <tr>
+            <td>PayPal y cantidad mayor a 4</td>
+            <td><code>PayPal permite máximo 4 boletos por compra (seleccionaste {n}).</code></td>
+          </tr>
+          <tr>
+            <td>Transferencia y zona VIP</td>
+            <td><code>Transferencia bancaria no está disponible para zona VIP.</code></td>
+          </tr>
+          <tr>
+            <td><strong>Zona</strong> (con código promo activo)</td>
+            <td>Zona no compatible con el código aplicado</td>
+            <td><code>El código "{código}" solo aplica en zona: {zonas}. Cambia la zona o retira el código.</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="msg-sub">Al presionar "Aplicar" — código promocional</div>
+      <table>
+        <thead>
+          <tr><th>Condición</th><th>Tipo</th><th>Mensaje exacto del sistema</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Campo de código vacío</td>
+            <td style="color:#ef4444;font-weight:600;">Error</td>
+            <td><code>Ingresa un código para aplicar.</code></td>
+          </tr>
+          <tr>
+            <td>Código no reconocido</td>
+            <td style="color:#ef4444;font-weight:600;">Error</td>
+            <td><code>El código "{código}" no es válido.</code></td>
+          </tr>
+          <tr>
+            <td>Código expirado</td>
+            <td style="color:#ef4444;font-weight:600;">Error</td>
+            <td><code>El código "{código}" ha expirado y no puede aplicarse.</code></td>
+          </tr>
+          <tr>
+            <td>Código válido y activo</td>
+            <td style="color:var(--success);font-weight:600;">&#10003; Éxito</td>
+            <td><code>&#10003; Código válido: {n}% adicional en zona {zonas}.</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="msg-sub">Resultado final — sección inferior de la página</div>
+      <table>
+        <thead>
+          <tr><th>Escenario</th><th>Encabezado mostrado</th><th>Contenido</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Uno o más campos inválidos</td>
+            <td style="color:#ef4444;font-weight:600;">&#10007; No se pudo completar la orden</td>
+            <td>Lista con todos los mensajes de error de validación.</td>
+          </tr>
+          <tr>
+            <td>Todos los datos válidos</td>
+            <td style="color:var(--success);font-weight:600;">&#10003; Orden Confirmada</td>
+            <td>
+              Resumen: evento, fecha, zona, cantidad, tipo de comprador, método de pago,
+              subtotal, descuentos aplicados, total a pagar y número de confirmación en formato <code>SW-XXXXXXXX</code>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  StageWave &mdash; Especificación v1.0 &bull; Calidad de Software &bull; G. Torres &bull; ITESO &bull; 2026
+</footer>
+
+</body>
+</html>
