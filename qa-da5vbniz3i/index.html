@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StageWave - Compra de Boletos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <h1>StageWave</h1>
+    <p>Plataforma de venta de boletos para conciertos</p>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <form id="ticketForm" novalidate>
+
+      <!-- 1. Evento -->
+      <section class="form-section">
+        <h2><span class="step">1</span> Evento</h2>
+        <div class="form-group">
+          <label for="evento">Selecciona el evento *</label>
+          <select id="evento" name="evento">
+            <option value="">-- Selecciona un evento --</option>
+            <option value="RockFest">RockFest &mdash; 15 Jul 2027 (18+)</option>
+            <option value="Jazz Night">Jazz Night &mdash; 20 Ago 2027 (18+)</option>
+            <option value="Pop Live">Pop Live &mdash; 10 Sep 2027 (16+)</option>
+            <option value="Indie Session">Indie Session &mdash; 05 Oct 2027 (18+)</option>
+          </select>
+          <span class="field-error" id="eventoError"></span>
+        </div>
+      </section>
+
+      <!-- 2. Zona -->
+      <section class="form-section">
+        <h2><span class="step">2</span> Zona</h2>
+        <div class="zone-cards">
+          <label class="zone-card">
+            <input type="radio" name="zona" value="General">
+            <div class="zone-info">
+              <span class="zone-name">General</span>
+              <span class="zone-price">$800</span>
+              <span class="zone-desc">Acceso estándar</span>
+            </div>
+          </label>
+          <label class="zone-card">
+            <input type="radio" name="zona" value="Preferente">
+            <div class="zone-info">
+              <span class="zone-name">Preferente</span>
+              <span class="zone-price">$1,500</span>
+              <span class="zone-desc">Área preferencial</span>
+            </div>
+          </label>
+          <label class="zone-card">
+            <input type="radio" name="zona" value="VIP">
+            <div class="zone-info">
+              <span class="zone-name">VIP</span>
+              <span class="zone-price">$2,500</span>
+              <span class="zone-desc">Experiencia exclusiva (21+)</span>
+            </div>
+          </label>
+        </div>
+        <span class="field-error" id="zonaError"></span>
+      </section>
+
+      <!-- 3. Cantidad -->
+      <section class="form-section">
+        <h2><span class="step">3</span> Cantidad de Boletos</h2>
+        <div class="form-group">
+          <label for="cantidad">Número de boletos (1&ndash;6) *</label>
+          <input type="number" id="cantidad" name="cantidad" placeholder="Ej: 2">
+          <span class="field-error" id="cantidadError"></span>
+        </div>
+      </section>
+
+      <!-- 4. Datos del comprador -->
+      <section class="form-section">
+        <h2><span class="step">4</span> Datos del Comprador</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edad">Edad *</label>
+            <input type="number" id="edad" name="edad" placeholder="Ej: 25">
+            <span class="field-error" id="edadError"></span>
+          </div>
+          <div class="form-group">
+            <label for="tipoComprador">Tipo de comprador *</label>
+            <select id="tipoComprador" name="tipoComprador">
+              <option value="">-- Selecciona tipo --</option>
+              <option value="General">General &mdash; sin descuento</option>
+              <option value="Estudiante">Estudiante &mdash; 10% dto.</option>
+              <option value="Adulto mayor">Adulto mayor &mdash; 15% dto.</option>
+              <option value="Fan Club">Fan Club &mdash; 20% dto.</option>
+            </select>
+            <span class="field-error" id="tipoCompradorError"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Método de pago -->
+      <section class="form-section">
+        <h2><span class="step">5</span> Método de Pago</h2>
+        <div class="payment-options">
+          <label class="payment-card">
+            <input type="radio" name="metodoPago" value="Tarjeta crédito">
+            <span class="payment-label">Tarjeta Crédito</span>
+          </label>
+          <label class="payment-card">
+            <input type="radio" name="metodoPago" value="Tarjeta débito">
+            <span class="payment-label">Tarjeta Débito</span>
+          </label>
+          <label class="payment-card">
+            <input type="radio" name="metodoPago" value="PayPal">
+            <span class="payment-label">PayPal <small>(máx. 4 boletos)</small></span>
+          </label>
+          <label class="payment-card">
+            <input type="radio" name="metodoPago" value="Transferencia">
+            <span class="payment-label">Transferencia <small>(no VIP)</small></span>
+          </label>
+        </div>
+        <span class="field-error" id="metodoPagoError"></span>
+      </section>
+
+      <!-- 6. Código promocional -->
+      <section class="form-section">
+        <h2><span class="step">6</span> Código Promocional <span class="optional">(opcional)</span></h2>
+        <div class="promo-group">
+          <input type="text" id="codigoPromo" name="codigoPromo"
+                 placeholder="Ej: STAGE10" maxlength="20" autocomplete="off">
+          <button type="button" id="btnAplicarPromo">Aplicar</button>
+        </div>
+        <span class="field-error" id="promoError"></span>
+        <span class="field-success" id="promoSuccess"></span>
+      </section>
+
+      <!-- Acciones -->
+      <div class="form-actions">
+        <button type="button" class="btn-reset" id="btnReset">Limpiar</button>
+        <button type="submit" class="btn-submit">Calcular y Confirmar</button>
+      </div>
+
+    </form>
+
+    <!-- Resultado -->
+    <div id="resultSection" class="hidden"></div>
+
+  </div>
+</main>
+
+<footer>
+  <p>App de demostración &mdash; Calidad de Software &bull; G. Torres &bull; ITESO &bull; 2026</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
