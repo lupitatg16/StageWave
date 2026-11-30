@@ -500,3 +500,44 @@ footer {
   .form-actions { flex-direction: column-reverse; }
   .btn-submit, .btn-reset { width: 100%; text-align: center; }
 }
+
+/* ---- Selector de tema ---- */
+header { position: relative; }
+.btn-tema {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.btn-tema:hover { border-color: var(--primary); }
+.btn-tema:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .btn-tema { position: static; margin-bottom: 0.75rem; }
+}
+
+:root { color-scheme: dark; }
+
+/* ---- Tema claro ---- */
+[data-theme="light"] {
+  color-scheme: light;
+  --primary-light: rgba(124, 58, 237, 0.10);
+  --accent:        #b45309;
+  --bg:            #f6f5fb;
+  --bg-card:       #ffffff;
+  --bg-input:      #ffffff;
+  --border:        #d9d6e8;
+  --text:          #1b1530;
+  --text-muted:    #5e5a78;
+  --success:       #15803d;
+  --error:         #dc2626;
+}
+[data-theme="light"] header {
+  background: linear-gradient(135deg, #ede7fb 0%, var(--bg) 100%);
+}
